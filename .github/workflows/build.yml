@@ -40,15 +40,19 @@ jobs:
           BUILD_TOOLS="$ANDROID_SDK_ROOT/build-tools/34.0.0"
           PLATFORM_JAR="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 
-          # Компиляция каждого ресурса в .flat файл
+          # Компиляция ресурсов в .flat файлы
           "$BUILD_TOOLS/aapt2" compile --dir app/src/main/res -o build/compiled
 
-          # Линковка всех .flat файлов в APK
+          echo "Compiled .flat files:"
+          find build/compiled -name "*.flat"
+
+          # Линковка всех найденных .flat файлов в APK
+          FLAT_FILES=$(find build/compiled -name "*.flat")
           "$BUILD_TOOLS/aapt2" link \
             -o build/apk/watchface-unsigned.apk \
             -I "$PLATFORM_JAR" \
             --manifest app/src/main/AndroidManifest.xml \
-            build/compiled/*.flat
+            $FLAT_FILES
 
           "$BUILD_TOOLS/zipalign" -f -v 4 build/apk/watchface-unsigned.apk build/apk/watchface-aligned.apk
 
@@ -60,6 +64,8 @@ jobs:
             --out build/apk/OnePlusWatch4_2WeekCal.apk build/apk/watchface-aligned.apk
 
           ls -lh build/apk/OnePlusWatch4_2WeekCal.apk
+          echo "Contents inside APK:"
+          unzip -l build/apk/OnePlusWatch4_2WeekCal.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
