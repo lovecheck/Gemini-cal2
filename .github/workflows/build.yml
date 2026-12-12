@@ -41,24 +41,19 @@ jobs:
           PLATFORM_JAR="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 
           # Компиляция ресурсов в .flat файлы
-          "$BUILD_TOOLS/aapt2"           "$BUILD_TOOLS/aapt2" link \
-            -o build/apk/watchface-unsigned.apk \
-            -I "$PLATFORM_JAR" \
-            --manifest app/src/main/AndroidManifest.xml \
-            --min-sdk-version 33 \
-            --target-sdk-version 34 \
-            $FLAT_FILES
-
+          "$BUILD_TOOLS/aapt2" compile --dir app/src/main/res -o build/compiled
 
           echo "Compiled .flat files:"
           find build/compiled -name "*.flat"
 
-          # Линковка всех найденных .flat файлов в APK
+          # Линковка всех найденных .flat файлов в APK с указанием SDK версий
           FLAT_FILES=$(find build/compiled -name "*.flat")
           "$BUILD_TOOLS/aapt2" link \
             -o build/apk/watchface-unsigned.apk \
             -I "$PLATFORM_JAR" \
             --manifest app/src/main/AndroidManifest.xml \
+            --min-sdk-version 33 \
+            --target-sdk-version 34 \
             $FLAT_FILES
 
           "$BUILD_TOOLS/zipalign" -f -v 4 build/apk/watchface-unsigned.apk build/apk/watchface-aligned.apk
