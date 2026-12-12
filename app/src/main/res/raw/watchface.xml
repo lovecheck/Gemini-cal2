@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Scene backgroundColor="#FF000000">
+
+        <!-- ИНДИКАТОР БАТАРЕИ (Только в активном режиме) -->
+        <Group x="0" y="55" width="450" height="40" showOnAmbient="false">
+            <PartText x="150" y="0" width="150" height="35">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" color="#FF888888">
+                        <Template>🔋 %d%%
+                            <Parameter expression="[BATTERY_PERCENT]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- ЦИФРОВОЕ ВРЕМЯ 24H (Показывается и в активном, и в AOD режиме) -->
+        <Group x="0" y="105" width="450" height="110" showOnAmbient="true">
+            <PartText x="45" y="0" width="175" height="105">
+                <Text align="END">
+                    <Font family="SYNC_TO_DEVICE" size="88" weight="BOLD" color="#FFEB0028">
+                        <Template>%02d
+                            <Parameter expression="[HOUR_0_23]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <PartText x="215" y="0" width="20" height="105">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="80" weight="BOLD" color="#FFFFFFFF">:</Font>
+                </Text>
+            </PartText>
+
+            <PartText x="230" y="0" width="175" height="105">
+                <Text align="START">
+                    <Font family="SYNC_TO_DEVICE" size="88" weight="BOLD" color="#FFFFFFFF">
+                        <Template>%02d
+                            <Parameter expression="[MINUTE]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- РАЗДЕЛИТЕЛЬНАЯ ЛИНИЯ (Только в активном режиме) -->
+        <PartDraw x="65" y="215" width="320" height="2" showOnAmbient="false">
+            <Rectangle x="0" y="0" width="320" height="2">
+                <Fill color="#FF222222" />
+            </Rectangle>
+        </PartDraw>
+
+        <!-- ПОДСВЕТКА ТЕКУЩЕЙ ДАТЫ (КРАСНЫЙ КРУЖОК НА СВОЁМ МЕСТЕ В АКТИВНОМ И AOD РЕЖИМАХ) -->
+        <Group x="40" y="225" width="370" height="165" showOnAmbient="true">
+            <PartDraw x="5" y="32" width="42" height="42">
+                <Transform target="x" value="5 + ((([DAY_OF_WEEK] + 5) % 7) * 53)" />
+                <Ellipse x="0" y="0" width="42" height="42">
+                    <Fill color="#FFEB0028" />
+                </Ellipse>
+            </PartDraw>
+
+            <PartText x="0" y="35" width="52" height="36">
+                <Transform target="x" value="((([DAY_OF_WEEK] + 5) % 7) * 53)" />
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#FFFFFFFF">
+                        <Template>%d
+                            <Parameter expression="[DAY_OF_MONTH]" />
+                        </Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- КАЛЕНДАРНАЯ СЕТКА НА 2 НЕДЕЛИ (Только в активном режиме) -->
+        <Group x="40" y="225" width="370" height="165" showOnAmbient="false">
+            <PartText x="0" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">ПН</Font></Text></PartText>
+            <PartText x="53" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">ВТ</Font></Text></PartText>
+            <PartText x="106" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">СР</Font></Text></PartText>
+            <PartText x="159" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">ЧТ</Font></Text></PartText>
+            <PartText x="212" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">ПТ</Font></Text></PartText>
+            <PartText x="265" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFEB0028">СБ</Font></Text></PartText>
+            <PartText x="318" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFEB0028">ВС</Font></Text></PartText>
+
+            <!-- НЕДЕЛЯ 1 -->
+            <PartText x="0" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="0" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (0 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="53" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="1" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (1 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="106" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="2" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (2 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="159" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="3" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (3 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="212" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="4" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (4 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="265" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="5" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (5 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+            <PartText x="318" y="35" width="52" height="36">
+                <Compare expression="(([DAY_OF_WEEK] + 5) % 7)" value="6" relation="NE">
+                    <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (6 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+                </Compare>
+            </PartText>
+
+            <!-- НЕДЕЛЯ 2 -->
+            <PartText x="0" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (7 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="53" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (8 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="106" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (9 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="159" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (10 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="212" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (11 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="265" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (12 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+            <PartText x="318" y="90" width="52" height="36">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (13 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+        </Group>
+
+        <!-- ШАГИ (Только в активном режиме) -->
+        <PartText x="125" y="390" width="200" height="30" showOnAmbient="false">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FF888888">
+                    <Template>👟 ШАГИ: %d
+                        <Parameter expression="[STEP_COUNT]" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+
+    </Scene>
+</WatchFace>
