@@ -86,7 +86,7 @@
             <PartText x="265" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFEB0028">СБ</Font></Text></PartText>
             <PartText x="318" y="0" width="52" height="25"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFEB0028">ВС</Font></Text></PartText>
 
-            <!-- НЕДЕЛЯ 1 (Все дни, кроме сегодняшнего) -->
+            <!-- НЕДЕЛЯ 1 -->
             <PartText x="0" y="35" width="52" height="36">
                 <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 0 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (0 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
@@ -153,7 +153,4 @@
         </PartText>
 
     </Scene>
-
-    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
-    <Metadata key="STEP_COUNT" value="true" />
 </WatchFace>
