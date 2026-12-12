@@ -2,11 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.custom.oneplus.twoweekcal">
 
+    <uses-sdk
+        android:minSdkVersion="33"
+        android:targetSdkVersion="34" />
+
     <uses-feature android:name="android.hardware.type.watch" />
 
     <application
         android:label="@string/watch_face_name"
-        android:icon="@drawable/preview_watchface">
+        android:icon="@drawable/preview_watchface"
+        android:hasCode="false">
 
         <property
             android:name="com.google.wear.watchface.format.version"
