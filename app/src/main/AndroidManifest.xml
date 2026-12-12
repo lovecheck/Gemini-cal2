@@ -6,7 +6,7 @@
 
     <application
         android:label="@string/watch_face_name"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@drawable/preview_watchface">
 
         <property
             android:name="com.google.wear.watchface.format.version"
