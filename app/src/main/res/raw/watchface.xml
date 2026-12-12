@@ -53,27 +53,6 @@
             </Rectangle>
         </PartDraw>
 
-        <!-- ПОДСВЕТКА ТЕКУЩЕЙ ДАТЫ (КРАСНЫЙ КРУЖОК ОСТАЁТСЯ В AOD НА ТОМ ЖЕ МЕСТЕ) -->
-        <Group x="40" y="225" width="370" height="165">
-            <PartDraw x="5" y="32" width="42" height="42">
-                <Transform target="x" value="5 + ((([DAY_OF_WEEK] + 5) % 7) * 53)" />
-                <Ellipse x="0" y="0" width="42" height="42">
-                    <Fill color="#FFEB0028" />
-                </Ellipse>
-            </PartDraw>
-
-            <PartText x="0" y="35" width="52" height="36">
-                <Transform target="x" value="((([DAY_OF_WEEK] + 5) % 7) * 53)" />
-                <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#FFFFFFFF">
-                        <Template>%d
-                            <Parameter expression="[DAY_OF_MONTH]" />
-                        </Template>
-                    </Font>
-                </Text>
-            </PartText>
-        </Group>
-
         <!-- КАЛЕНДАРНАЯ СЕТКА НА 2 НЕДЕЛИ (Скрывается в AOD через alpha=0) -->
         <Group x="40" y="225" width="370" height="165">
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -88,31 +67,24 @@
 
             <!-- НЕДЕЛЯ 1 -->
             <PartText x="0" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 0 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (0 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="53" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 1 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (1 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="106" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 2 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (2 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="159" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 3 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (3 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="212" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 4 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (4 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="265" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 5 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (5 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
             <PartText x="318" y="35" width="52" height="36">
-                <Transform target="alpha" value="(([DAY_OF_WEEK] + 5) % 7) == 6 ? 0 : 255" />
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="21" weight="NORMAL" color="#FFFFFFFF"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (6 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
             </PartText>
 
@@ -137,6 +109,27 @@
             </PartText>
             <PartText x="318" y="90" width="52" height="36">
                 <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" weight="NORMAL" color="#FF888888"><Template>%d<Parameter expression="(([DAY_OF_MONTH] + (13 - (([DAY_OF_WEEK] + 5) % 7)) - 1 + 31) % 31) + 1" /></Template></Font></Text>
+            </PartText>
+        </Group>
+
+        <!-- ПОДСВЕТКА ТЕКУЩЕЙ ДАТЫ (КРАСНЫЙ КРУЖОК НА СВОЁМ МЕСТЕ В АКТИВНОМ И AOD РЕЖИМАХ) -->
+        <Group x="40" y="225" width="370" height="165">
+            <PartDraw x="5" y="32" width="42" height="42">
+                <Transform target="x" value="5 + ((([DAY_OF_WEEK] + 5) % 7) * 53)" />
+                <Ellipse x="0" y="0" width="42" height="42">
+                    <Fill color="#FFEB0028" />
+                </Ellipse>
+            </PartDraw>
+
+            <PartText x="0" y="35" width="52" height="36">
+                <Transform target="x" value="((([DAY_OF_WEEK] + 5) % 7) * 53)" />
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#FFFFFFFF">
+                        <Template>%d
+                            <Parameter expression="[DAY_OF_MONTH]" />
+                        </Template>
+                    </Font>
+                </Text>
             </PartText>
         </Group>
 
