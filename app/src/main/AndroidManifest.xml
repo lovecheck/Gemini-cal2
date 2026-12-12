@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.custom.oneplus.twoweekcal"
-    android:versionCode="1"
-    android:versionName="1.0">
+    android:versionCode="2"
+    android:versionName="1.1">
 
     <uses-sdk
         android:minSdkVersion="33"
@@ -31,6 +31,9 @@
             <meta-data
                 android:name="com.google.android.wearable.watchface.watchFaceXml"
                 android:resource="@raw/watchface" />
+            <meta-data
+                android:name="com.google.android.wearable.watchface.watchfaceinfo"
+                android:resource="@xml/watch_face_info" />
         </service>
     </application>
 </manifest>
